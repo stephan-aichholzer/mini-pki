@@ -46,9 +46,10 @@ module is needed for key generation.
 [pkcs11-provider](https://github.com/openssl-projects/pkcs11-provider) 1.3.0,
 checks its SHA-256, compiles it (about 10 seconds; meson and ninja go into
 `card-tools/.venv`) and verifies that OpenSSL can load it. The scripts find
-it automatically. Alternatives: the distribution package
-(`apt install pkcs11-provider`; Ubuntu 24.04 ships the older 0.3), or any
-build of your own via `PKCS11_PROVIDER_DIR` in `pki.conf`.
+it automatically. `setup.sh` always builds this pinned version, even if a
+distribution package is installed: Ubuntu 24.04's `pkcs11-provider` 0.3
+fails to sign with a key on the card ("private key does not match
+certificate"). Another build of your own: `PKCS11_PROVIDER_DIR` in `pki.conf`.
 
 ## Step 2 - Check the card
 

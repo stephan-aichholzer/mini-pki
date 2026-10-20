@@ -16,7 +16,9 @@ apt command to install them. Already present parts are left alone.
   1. System: smartcard stack   pcscd, CCID reader driver, OpenSC tools
   2. System: vendor module     PKCS11_MODULE from pki.conf (SafeNet SAC)
   3. System: build tools       only if the pkcs11 provider must be built
-  4. Project: pkcs11 provider  card-tools/pkcs11-provider/pkcs11.so
+  4. Project: pkcs11 provider  card-tools/pkcs11-provider/pkcs11.so - always this
+                               pinned build; a system pkcs11-provider package is not
+                               used (Ubuntu 24.04's 0.3 fails to sign on the card)
   5. Project: Python tools     card-tools/.venv (PyKCS11, cryptography)
   6. Check                     card-tools/card-status.sh
 
@@ -91,7 +93,9 @@ fi
 
 resolve_pkcs11_provider
 BUILD_PROVIDER=0
-if [ "$REBUILD" = 1 ] || [ ! -f "$PROVIDER_SO" ]; then
+# Build unless the pinned local build exists or PKCS11_PROVIDER_DIR names one on
+# purpose: an older system package (e.g. 0.3) would be picked up silently otherwise
+if [ "$REBUILD" = 1 ] || [ -z "$PROVIDER_DIR" ] || [ ! -f "$PROVIDER_SO" ]; then
     BUILD_PROVIDER=1
 fi
 
