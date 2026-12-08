@@ -4,7 +4,8 @@
 Objects are grouped by CKA_ID, so a private key, its public key and its
 certificate show up together, the way the card pairs them.
 
-Usage (from the repository root, after setting up card-tools/.venv):
+Usage (from the repository root, after setting up card-tools/.venv;
+card-tools/card-tree.sh does the same without typing the venv path):
     card-tools/.venv/bin/python card-tools/card-tree.py            # public objects, no PIN
     card-tools/.venv/bin/python card-tools/card-tree.py --login    # prompts for the user PIN
     card-tools/.venv/bin/python card-tools/card-tree.py --login --mechanisms

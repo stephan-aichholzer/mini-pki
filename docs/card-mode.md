@@ -188,8 +188,10 @@ For revocation and CRLs see
 ## Step 7 - Inspect the card
 
 ```bash
-card-tools/.venv/bin/python card-tools/card-tree.py --login
+card-tools/card-tree.sh --login
 ```
+
+`card-tree.sh` runs `card-tree.py` with `card-tools/.venv` - nothing to activate.
 
 ```
 └── Objects (3)  all objects
@@ -219,7 +221,7 @@ CA signature differs from an eIDAS qualified signature:
 | `card-tools/build-pkcs11-provider.sh` | Builds the OpenSSL pkcs11 provider into `card-tools/pkcs11-provider/` (portable, no system install) |
 | `card-tools/card-status.sh` | Read-only health check of the whole card setup (no PIN) |
 | `card-tools/card-manifest.sh [--write]` | Shows which card holds this CA's key (works without the card); `--write` records the inserted card |
-| `card-tools/card-tree.py [--login] [--slot N] [--mechanisms] [--module M]` | Tree view of the token: info, PIN status, memory, objects grouped by ID with key type/size, usage, access flags and decoded certificates. `--login` logs in to **one** slot only |
+| `card-tools/card-tree.sh [--login] [--slot N] [--mechanisms] [--module M]` (runs `card-tree.py` in the venv) | Tree view of the token: info, PIN status, memory, objects grouped by ID with key type/size, usage, access flags and decoded certificates. `--login` logs in to **one** slot only |
 | `card-tools/smartcard-remote.sh [--detect \| --attach \| --detach] [NAME]` | WSL2 only: moves the USB reader between Windows and WSL2 via usbipd-win (runs `Smartcard-Remote.ps1` on the Windows side; shares/unshares with a UAC prompt). See [card-mode-wsl2.md](card-mode-wsl2.md#moving-the-reader-between-windows-and-wsl) |
 | `card-tools/card-set-expired-pin.py` | Changes an expired factory PIN via `C_SetPIN` without login |
 | `card-tools/card-import-p12.py FILE.p12 [--label L] [--id ID] [--dry-run] [--yes]` | Loads a private key and its certificate from a PKCS#12 file onto the card (key sensitive, not extractable), checks it with a test signature against the certificate and removes everything again if a step fails. Refuses a label or ID already in use. The same file can go onto several cards - a backup card. IDPrime 940: RSA-2048/4096 only, EC keys are refused |
